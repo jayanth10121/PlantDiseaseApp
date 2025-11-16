@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Plant Disease Detector - Premium UI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #d4f4dd, #b6e6ff);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 40px;
+            font-weight: 700;
+            margin-top: 40px;
+            color: #054a29;
+            text-shadow: 0px 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .container {
+            margin: 40px auto;
+            width: 450px;
+            padding: 40px;
+            border-radius: 25px;
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+        }
+
+        #dropArea {
+            border: 2px dashed #0f7a44;
+            padding: 25px;
+            border-radius: 15px;
+            color: #0f7038;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 20px;
+        }
+
+        #dropArea:hover {
+            background: rgba(255,255,255,0.6);
+            transform: scale(1.03);
+        }
+
+        #preview {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 15px;
+            display: none;
+            margin: 0 auto;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.25);
+            animation: fadeIn 0.7s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        .loader {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #0fa63a;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            margin: 15px auto;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #predictBtn {
+            background: linear-gradient(135deg, #0fa63a, #0f7a2d);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            transition: 0.2s;
+        }
+
+        #predictBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+        }
+
+        #resultBox {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 15px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .result-label {
+            font-size: 24px;
+            font-weight: 700;
+            color: #003e1f;
+        }
+
+        .confidence-bar {
+            width: 100%;
+            height: 14px;
+            margin-top: 12px;
+            border-radius: 8px;
+            background: #d9eae2;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00c251, #007a34);
+            transition: width 0.8s ease-out;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="title">🌿 Plant Disease Detector</div>
+
+    <div class="container">
+
+        <div id="dropArea">📁 Drag & Drop Image<br>or Click to Select</div>
+
+        <input type="file" id="fileInput" hidden accept="image/*">
+
+        <img id="preview">
+
+        <div class="loader" id="loader"></div>
+
+        <button id="predictBtn" onclick="predictImage()">Predict</button>
+
+        <div id="resultBox">
+            <div class="result-label" id="resultText"></div>
+
+            <div class="confidence-bar">
+                <div class="confidence-fill" id="confidenceFill"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
